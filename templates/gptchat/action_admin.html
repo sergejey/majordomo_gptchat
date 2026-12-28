@@ -9,14 +9,14 @@
 <fieldset>
     <div class="form-group">
         <label class="control-label"[#if ERR_YANDEX_OAUTH#] style="color:red;font-weight:bold"[#endif#]>
-            Yandex OAuth Token:
+            <#LANG_GPTCHAT_YANDEX_OAUTH#>:
             <a href="https://oauth.yandex.ru/authorize?response_type=token&client_id=1a6990aa636648e9b2ef855fa7bec2fb" target="_blank"><i class="glyphicon glyphicon-question-sign"></i></a>
         </label>
-        <div class="controls"><div class="input-group"><input type="password" id="yandex_oauth" name="yandex_oauth" value="[#YANDEX_OAUTH#]" class="form-control" autocomplete="off"><span class="input-group-btn"><button type="button" class="btn btn-default" onclick="var e=document.getElementById('yandex_oauth'); e.type=e.type==='password'?'text':'password'; return false;">Показать</button></span></div></div>
+        <div class="controls"><div class="input-group"><input type="password" id="yandex_oauth" name="yandex_oauth" value="[#YANDEX_OAUTH#]" class="form-control" autocomplete="off"><span class="input-group-btn"><button type="button" class="btn btn-default" onclick="var e=document.getElementById('yandex_oauth'); e.type=e.type==='password'?'text':'password'; return false;"><#LANG_GPTCHAT_SHOW#></button></span></div></div>
     </div>
 <div class="form-group">
  <label class="control-label"[#if ERR_YANDEX_CATALOG_ID#] style="color:red;font-weight:bold"[#endif#]>
- Yandex Catalog ID:
+ <#LANG_GPTCHAT_YANDEX_CATALOG_ID#>:
   <a href="https://yandex.cloud/ru/docs/resource-manager/operations/folder/get-id" target="_blank"><i class="glyphicon glyphicon-question-sign"></i></a>
  </label>
  <div class="controls"><input type="text" name="yandex_catalog_id" value="[#YANDEX_CATALOG_ID#]" class="form-control"></div>
@@ -24,51 +24,51 @@
 
     <div class="form-group">
         <label class="control-label"[#if ERR_OPENAI_API_KEY#] style="color:red;font-weight:bold"[#endif#]>
-            OpenAI API Key:
+            <#LANG_GPTCHAT_OPENAI_API_KEY#>:
             <a href="https://platform.openai.com/api-keys" target="_blank"><i class="glyphicon glyphicon-question-sign"></i></a>
         </label>
-        <div class="controls"><div class="input-group"><input type="password" id="openai_api_key" name="openai_api_key" value="[#OPENAI_API_KEY#]" class="form-control" autocomplete="off"><span class="input-group-btn"><button type="button" class="btn btn-default" onclick="var e=document.getElementById('openai_api_key'); e.type=e.type==='password'?'text':'password'; return false;">Показать</button></span></div></div>
+        <div class="controls"><div class="input-group"><input type="password" id="openai_api_key" name="openai_api_key" value="[#OPENAI_API_KEY#]" class="form-control" autocomplete="off"><span class="input-group-btn"><button type="button" class="btn btn-default" onclick="var e=document.getElementById('openai_api_key'); e.type=e.type==='password'?'text':'password'; return false;"><#LANG_GPTCHAT_SHOW#></button></span></div></div>
     </div>
 
 
     <div class="form-group">
         <label class="control-label"[#if ERR_CUSTOM_GPT_URL#] style="color:red;font-weight:bold"[#endif#]>
-            Custom OpenAI compatible API URL:
+            <#LANG_GPTCHAT_CUSTOM_URL#>:
         </label>
         <div class="controls"><input type="text" name="custom_gpt_url" value="[#CUSTOM_GPT_URL#]" class="form-control"></div>
     </div>
     <div class="form-group">
         <label class="control-label"[#if ERR_CUSTOM_GPT_MODEL#] style="color:red;font-weight:bold"[#endif#]>
-            Custom model name (optional):
+            <#LANG_GPTCHAT_CUSTOM_MODEL#>:
         </label>
         <div class="controls"><input type="text" name="custom_gpt_model" value="[#CUSTOM_GPT_MODEL#]" class="form-control"></div>
     </div>
 
     <div class="form-group">
         <label class="control-label"[#if ERR_CUSTOM_GPT_KEY#] style="color:red;font-weight:bold"[#endif#]>
-            Custom API key (optional):
+            <#LANG_GPTCHAT_CUSTOM_KEY#>:
         </label>
-        <div class="controls"><div class="input-group"><input type="password" id="custom_gpt_key" name="custom_gpt_key" value="[#CUSTOM_GPT_KEY#]" class="form-control" autocomplete="off"><span class="input-group-btn"><button type="button" class="btn btn-default" onclick="var e=document.getElementById('custom_gpt_key'); e.type=e.type==='password'?'text':'password'; return false;">Показать</button></span></div></div>
+        <div class="controls"><div class="input-group"><input type="password" id="custom_gpt_key" name="custom_gpt_key" value="[#CUSTOM_GPT_KEY#]" class="form-control" autocomplete="off"><span class="input-group-btn"><button type="button" class="btn btn-default" onclick="var e=document.getElementById('custom_gpt_key'); e.type=e.type==='password'?'text':'password'; return false;"><#LANG_GPTCHAT_SHOW#></button></span></div></div>
     </div>
 
     <div class="form-group">
-        <label class="control-label">Claude API Key (Anthropic)</label>
+        <label class="control-label"><#LANG_GPTCHAT_CLAUDE_API_KEY#></label>
         <div class="controls"><input type="text" name="claude_api_key" value="[#CLAUDE_API_KEY#]" class="form-control"></div>
     </div>
     <div class="form-group">
-        <label class="control-label">Gemini API Key (Google)</label>
+        <label class="control-label"><#LANG_GPTCHAT_GEMINI_API_KEY#></label>
         <div class="controls"><input type="text" name="gemini_api_key" value="[#GEMINI_API_KEY#]" class="form-control"></div>
     </div>
     <div class="form-group">
-        <label class="control-label">DeepSeek API Key</label>
+        <label class="control-label"><#LANG_GPTCHAT_DEEPSEEK_API_KEY#></label>
         <div class="controls"><input type="text" name="deepseek_api_key" value="[#DEEPSEEK_API_KEY#]" class="form-control"></div>
     </div>
     <div class="form-group">
-        <label class="control-label">Kimi API Key (Moonshot)</label>
+        <label class="control-label"><#LANG_GPTCHAT_KIMI_API_KEY#></label>
         <div class="controls"><input type="text" name="kimi_api_key" value="[#KIMI_API_KEY#]" class="form-control"></div>
     </div>
     <div class="form-group">
-        <label class="control-label">Qwen API Key (DashScope)</label>
+        <label class="control-label"><#LANG_GPTCHAT_QWEN_API_KEY#></label>
         <div class="controls"><input type="text" name="qwen_api_key" value="[#QWEN_API_KEY#]" class="form-control"></div>
     </div>
 
@@ -97,10 +97,10 @@
  <a href="?data_source=<#DATA_SOURCE#>&view_mode=<#VIEW_MODE#>&id=<#ID#>&tab="><#LANG_GENERAL#></a>
  </li>
  <li[#if TAB="prompt"#] class="active"[#endif#]>
- <a href="?data_source=<#DATA_SOURCE#>&view_mode=<#VIEW_MODE#>&id=<#ID#>&tab=prompt">Запрос</a>
+ <a href="?data_source=<#DATA_SOURCE#>&view_mode=<#VIEW_MODE#>&id=<#ID#>&tab=prompt"><#LANG_GPTCHAT_TAB_PROMPT#></a>
  </li>
  <li[#if TAB="result"#] class="active"[#endif#]>
- <a href="?data_source=<#DATA_SOURCE#>&view_mode=<#VIEW_MODE#>&id=<#ID#>&tab=result">Результат</a>
+ <a href="?data_source=<#DATA_SOURCE#>&view_mode=<#VIEW_MODE#>&id=<#ID#>&tab=result"><#LANG_GPTCHAT_TAB_RESULT#></a>
  </li>
  <li[#if TAB="history"#] class="active"[#endif#]>
  <a href="?data_source=<#DATA_SOURCE#>&view_mode=<#VIEW_MODE#>&id=<#ID#>&tab=history"><#LANG_HISTORY#></a>

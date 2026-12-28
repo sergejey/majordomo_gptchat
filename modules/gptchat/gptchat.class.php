@@ -26,6 +26,48 @@ class gptchat extends module
     }
 
     /**
+     * Load the module dictionary on demand for API/cron contexts.
+     *
+     * @access private
+     */
+    private function loadLanguage()
+    {
+        static $loaded = false;
+        if ($loaded) {
+            return;
+        }
+        $loaded = true;
+        if (!defined('ROOT')) {
+            return;
+        }
+        $lang = defined('SETTINGS_SITE_LANGUAGE') ? strtolower((string)SETTINGS_SITE_LANGUAGE) : '';
+        if ($lang === 'ua') {
+            $lang = 'uk';
+        }
+        $prefix = ROOT . 'languages/' . $this->name . '_';
+        if ($lang !== '' && file_exists($prefix . $lang . '.php')) {
+            include_once($prefix . $lang . '.php');
+        }
+        if (file_exists($prefix . 'default.php')) {
+            include_once($prefix . 'default.php');
+        }
+    }
+
+    /**
+     * Localized module text with English fallback.
+     *
+     * @access public
+     */
+    function t($key, $default = '')
+    {
+        $this->loadLanguage();
+        $name = 'LANG_' . $key;
+        $text = defined($name) ? constant($name) : $default;
+
+        return $text;
+    }
+
+    /**
      * saveParams
      *
      * Saving module parameters
@@ -237,9 +279,9 @@ class gptchat extends module
 
         $out = array();
 
-        $sys_params = 'Model: ' . $chat['MODEL'] . '; ';
+        $sys_params = $this->t('GPTCHAT_PARAM_MODEL', 'Model') . ': ' . $chat['MODEL'] . '; ';
         if ($chat['TEMPERATURE']) {
-            $sys_params .= ' Temperature: ' . $chat['TEMPERATURE'] . '; ';
+            $sys_params .= ' ' . $this->t('GPTCHAT_PARAM_TEMPERATURE', 'Temperature') . ': ' . $chat['TEMPERATURE'] . '; ';
         }
 
         if ($chat['USE_PRESCRIPT'] && $chat['PRESCRIPT']) {
@@ -263,7 +305,7 @@ class gptchat extends module
         $prompt = processTitle($chat['PROMPT']);
 
         if ($image != '' && preg_match('/^(claude|gemini|deepseek|kimi|qwen)/i', $chat['MODEL'])) {
-            DebMes('Image input is not supported for model ' . $chat['MODEL'] . ', ignoring image', 'gptchat');
+            DebMes(sprintf($this->t('GPTCHAT_LOG_IMAGE_UNSUPPORTED', 'Image input is not supported for model %s, ignoring image'), $chat['MODEL']), 'gptchat');
         }
 
         if ($chat['MODEL'] == 'customgpt') {
@@ -403,7 +445,7 @@ class gptchat extends module
         curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($request));
         $result = curl_exec($ch);
         if ($result === false) {
-            DebMes('gptchat cURL error: ' . curl_error($ch), 'gptchat');
+            DebMes(sprintf($this->t('GPTCHAT_LOG_CURL_ERROR', 'gptchat cURL error: %s'), curl_error($ch)), 'gptchat');
             $result = '';
         }
         curl_close($ch);
@@ -413,7 +455,7 @@ class gptchat extends module
             if (isset($data['choices'][0]['message']['content'])) {
                 $answer = $data['choices'][0]['message']['content'];
             } else {
-                DebMes('Cannot answer message: ' . $result, 'gptchat');
+                DebMes(sprintf($this->t('GPTCHAT_LOG_CANNOT_ANSWER', 'Cannot answer message: %s'), $result), 'gptchat');
             }
         }
 
@@ -468,7 +510,7 @@ class gptchat extends module
         curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($request));
         $result = curl_exec($ch);
         if ($result === false) {
-            DebMes('gptchat cURL error: ' . curl_error($ch), 'gptchat');
+            DebMes(sprintf($this->t('GPTCHAT_LOG_CURL_ERROR', 'gptchat cURL error: %s'), curl_error($ch)), 'gptchat');
             $result = '';
         }
         curl_close($ch);
@@ -478,7 +520,7 @@ class gptchat extends module
             if (isset($data['choices'][0]['message']['content'])) {
                 $answer = $data['choices'][0]['message']['content'];
             } else {
-                DebMes('Cannot answer message: ' . $result, 'gptchat');
+                DebMes(sprintf($this->t('GPTCHAT_LOG_CANNOT_ANSWER', 'Cannot answer message: %s'), $result), 'gptchat');
             }
         }
 
@@ -504,7 +546,7 @@ class gptchat extends module
         curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
         $result = curl_exec($ch);
         if ($result === false) {
-            DebMes('gptchat cURL error: ' . curl_error($ch), 'gptchat');
+            DebMes(sprintf($this->t('GPTCHAT_LOG_CURL_ERROR', 'gptchat cURL error: %s'), curl_error($ch)), 'gptchat');
             $result = '';
         }
         curl_close($ch);
@@ -518,7 +560,7 @@ class gptchat extends module
         }
 
         if ($iamToken == '') {
-            DebMes('Cannot get iamToken: ' . $result, 'gptchat');
+            DebMes(sprintf($this->t('GPTCHAT_LOG_IAM_TOKEN_ERROR', 'Cannot get iamToken: %s'), $result), 'gptchat');
             return false;
         }
 
@@ -568,7 +610,7 @@ class gptchat extends module
         curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($request));
         $result = curl_exec($ch);
         if ($result === false) {
-            DebMes('gptchat cURL error: ' . curl_error($ch), 'gptchat');
+            DebMes(sprintf($this->t('GPTCHAT_LOG_CURL_ERROR', 'gptchat cURL error: %s'), curl_error($ch)), 'gptchat');
             $result = '';
         }
         curl_close($ch);
@@ -578,7 +620,7 @@ class gptchat extends module
             if (isset($data['result']['alternatives'][0]['message']['text'])) {
                 $answer = $data['result']['alternatives'][0]['message']['text'];
             } else {
-                DebMes('Cannot answer message: ' . $result, 'gptchat');
+                DebMes(sprintf($this->t('GPTCHAT_LOG_CANNOT_ANSWER', 'Cannot answer message: %s'), $result), 'gptchat');
             }
         }
         return $answer;
@@ -604,7 +646,7 @@ class gptchat extends module
         curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload, JSON_UNESCAPED_UNICODE));
         $result = curl_exec($ch);
         if ($result === false) {
-            DebMes('gptchat cURL error: ' . curl_error($ch), 'gptchat');
+            DebMes(sprintf($this->t('GPTCHAT_LOG_CURL_ERROR', 'gptchat cURL error: %s'), curl_error($ch)), 'gptchat');
             $result = '';
         }
         curl_close($ch);
@@ -628,7 +670,7 @@ class gptchat extends module
         ));
         $data = json_decode($result, true);
         if (isset($data['content'][0]['text'])) return $data['content'][0]['text'];
-        DebMes('Cannot answer message: ' . $result, 'gptchat');
+        DebMes(sprintf($this->t('GPTCHAT_LOG_CANNOT_ANSWER', 'Cannot answer message: %s'), $result), 'gptchat');
         return '';
     }
 
@@ -644,7 +686,7 @@ class gptchat extends module
         ));
         $data = json_decode($result, true);
         if (isset($data['candidates'][0]['content']['parts'][0]['text'])) return $data['candidates'][0]['content']['parts'][0]['text'];
-        DebMes('Cannot answer message: ' . $result, 'gptchat');
+        DebMes(sprintf($this->t('GPTCHAT_LOG_CANNOT_ANSWER', 'Cannot answer message: %s'), $result), 'gptchat');
         return '';
     }
 
@@ -672,7 +714,7 @@ class gptchat extends module
         ));
         $data = json_decode($result, true);
         if (isset($data['choices'][0]['message']['content'])) return $data['choices'][0]['message']['content'];
-        DebMes('Cannot answer message: ' . $result, 'gptchat');
+        DebMes(sprintf($this->t('GPTCHAT_LOG_CANNOT_ANSWER', 'Cannot answer message: %s'), $result), 'gptchat');
         return '';
     }
 

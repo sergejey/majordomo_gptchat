@@ -27,7 +27,7 @@
         </script>
         <div class="form-group[#if ERR_USE_POSTSCRIPT#] has-error[#endif#]">
             <label for="use_postscript" class="col-lg-3 control-label">
-                Использовать код обработки:
+                <#LANG_GPTCHAT_USE_POSTSCRIPT#>:
             </label>
             <div class="col-lg-9">
                 <input type="radio" name="use_postscript" value="1"[#if USE_POSTSCRIPT="1"#] checked[#endif#] onclick="switchPostScript(1);"> <#LANG_YES#>
@@ -37,14 +37,14 @@
         <!-- POSTSCRIPT (varchar) -->
         <div class="form-group[#if ERR_POSTSCRIPT#] has-error[#endif#]" id="postscript_block"[#if USE_POSTSCRIPT!="1"#] style="display:none;"[#endif#]>
             <label for="postscript" class="col-lg-3 control-label">
-                Код обработки:
+                <#LANG_GPTCHAT_POSTSCRIPT#>:
             </label>
             <div class="col-lg-9">
                 [#module name="blockly_code" system_name="chatgptpostscript<#ID#>" code_field="postscript" action=""#]
                 [#POSTSCRIPT_ERRORS#]
                 <textarea name="postscript" id="postscript" class="form-control">[#POSTSCRIPT#]</textarea>
                 <div class="help-block">
-                    Ответ искусственного интеллекта доступен в переменной $answer;
+                    <#LANG_GPTCHAT_POSTSCRIPT_HELP#>
                 </div>
 
             </div>
@@ -52,7 +52,7 @@
         <!-- SAY_RESULT (varchar) -->
         <div class="form-group[#if ERR_SAY_RESULT#] has-error[#endif#]">
             <label for="say_result" class="col-lg-3 control-label">
-                Произнести ответ:
+                <#LANG_GPTCHAT_SAY_RESULT#>:
             </label>
             <div class="col-lg-9">
                 <input type="radio" name="say_result" value="1"[#if SAY_RESULT="1"#] checked[#endif#] onclick="switchSayResult(1);"> <#LANG_YES#>

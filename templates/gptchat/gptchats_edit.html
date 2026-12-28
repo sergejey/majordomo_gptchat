@@ -11,7 +11,7 @@
 [#if ID=""#]
 <legend><#LANG_NEW_RECORD#></legend>
 [#endif ID#]
- <h5>Общая информация</h5>
+ <h5><#LANG_GPTCHAT_GENERAL_INFO#></h5>
 <!-- TITLE (varchar) -->
 <div class="form-group[#if ERR_TITLE#] has-error[#endif#]">
  <label for="title" class="col-lg-3 control-label">
@@ -23,32 +23,32 @@
 <!-- MODEL (varchar) -->
 <div class="form-group[#if ERR_MODEL#] has-error[#endif#]">
  <label for="model" class="col-lg-3 control-label">
- Модель (*):
+ <#LANG_GPTCHAT_MODEL_LABEL#> (*):
  </label>
  <div class="col-lg-9">
   <select name="model" id="model" class="form-control">
    <option value=""></option>
    [#if MODEL_DEPRECATED#]
-   <option value="[#MODEL#]" selected disabled>[#MODEL#] (deprecated)</option>
+   <option value="[#MODEL#]" selected disabled>[#MODEL#] (<#LANG_GPTCHAT_DEPRECATED#>)</option>
    <input type="hidden" name="model" id="model_hidden" value="[#MODEL#]">
    [#endif MODEL_DEPRECATED#]
    [#if CUSTOM_GPT_URL!=""#]
-   <option value="customgpt"[#if MODEL="customgpt"#] selected[#endif#]>Custom API</option>
+   <option value="customgpt"[#if MODEL="customgpt"#] selected[#endif#]><#LANG_GPTCHAT_CUSTOM_API#></option>
    [#endif#]
    [#if CAN_YANDEX="1"#]
    <option value="yandexgpt"[#if MODEL="yandexgpt"#] selected[#endif#]>YandexGPT Pro</option>
    <option value="yandexgpt-lite"[#if MODEL="yandexgpt-lite"#] selected[#endif#]>YandexGPT Lite</option>
-   <option value="yandex_summarization"[#if MODEL="yandex_summarization"#] selected[#endif#]>Yandex Краткий пересказ</option>
+   <option value="yandex_summarization"[#if MODEL="yandex_summarization"#] selected[#endif#]><#LANG_GPTCHAT_MODEL_YANDEX_SUMMARY#></option>
    <option value="yandexgpt-lite-rc"[#if MODEL="yandexgpt-lite-rc"#] selected[#endif#]>YandexGPT Lite RC</option>
    [#endif CAN_YANDEX#]
    [#if GPT_MODELS#]
    [#begin GPT_MODELS#]
-   <option value="[#id#]"[#if id="<#MODEL#>"#] selected[#endif#][#if deprecated="1"#] disabled[#endif deprecated#]>[#title#][#if deprecated="1"#] (deprecated)[#endif deprecated#]</option>
+   <option value="[#id#]"[#if id="<#MODEL#>"#] selected[#endif#][#if deprecated="1"#] disabled[#endif deprecated#]>[#title#][#if deprecated="1"#] (<#LANG_GPTCHAT_DEPRECATED#>)[#endif deprecated#]</option>
    [#end GPT_MODELS#]
    [#endif GPT_MODELS#]
   </select>
   [#if MODEL_DEPRECATED#]
-  <p class="help-block" style="color:#a85f00;">Текущая модель устарела. Чат продолжает работать, но для новых запросов лучше выбрать актуальную модель из списка.</p>
+  <p class="help-block" style="color:#a85f00;"><#LANG_GPTCHAT_MODEL_DEPRECATED_HINT#></p>
   <script type="text/javascript">
    (function () {
     var select = document.getElementById('model');
@@ -63,7 +63,7 @@
   </div>
 </div>
 [#if ID!=""#]
- <h5>Активация</h5>
+ <h5><#LANG_GPTCHAT_ACTIVATION#></h5>
  <div class="form-group[#if ERR_LINKED_PROPERTY#] has-error[#endif#]">
   <label for="linked_property" class="col-lg-3 control-label">
    <#LANG_URL#>:
@@ -81,10 +81,10 @@
    PHP:
   </label>
   <div class="col-lg-9">
-<pre>callAPI('/api/module/gptchat', 'GET', array('id'=>[#ID#])); // простая активация
-callAPI('/api/module/gptchat', 'GET',array('id'=>[#ID#],'param1'=>'value1')); // активация с передачей параметров
-callAPI('/api/module/gptchat', 'GET',array('id'=>[#ID#],'param1'=>'value1', 'image'=>'path_to_image')); // активация с передачей изображения
-$answer = callAPISync('/api/module/gptchat', 'GET', array('id'=>[#ID#])); // простая активация с ожиданием ответа
+<pre>callAPI('/api/module/gptchat', 'GET', array('id'=>[#ID#])); // <#LANG_GPTCHAT_CODE_SIMPLE#>
+callAPI('/api/module/gptchat', 'GET',array('id'=>[#ID#],'param1'=>'value1')); // <#LANG_GPTCHAT_CODE_PARAMS#>
+callAPI('/api/module/gptchat', 'GET',array('id'=>[#ID#],'param1'=>'value1', 'image'=>'path_to_image')); // <#LANG_GPTCHAT_CODE_IMAGE#>
+$answer = callAPISync('/api/module/gptchat', 'GET', array('id'=>[#ID#])); // <#LANG_GPTCHAT_CODE_SYNC#>
 </pre>
   </div>
  </div>
@@ -101,7 +101,7 @@ $answer = callAPISync('/api/module/gptchat', 'GET', array('id'=>[#ID#])); // п�
  </label>
  <div class="col-lg-9"><input id="linked_property" name="linked_property" value="[#LINKED_PROPERTY#]" type="text" class="form-control">
   <br/>
-  <div class="help-block">Чат активируется автоматически при изменении связанного свойства</div>
+  <div class="help-block"><#LANG_GPTCHAT_AUTO_ACTIVATE_HINT#></div>
  </div>
 </div>
 [#module name="linkedobject" object_field="linked_object" property_field="linked_property" method_field="linked_method"#]

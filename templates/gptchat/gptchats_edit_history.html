@@ -7,7 +7,7 @@
                 <input type="file" id="file" name="file" class="form-control">
             </div>
             <div class="form-group">
-                <input type="submit" class="btn btn-default btn-success" value="Run now">
+                <input type="submit" class="btn btn-default btn-success" value="<#LANG_GPTCHAT_RUN_NOW#>">
             </div>
             <input type="hidden" name="view_mode" value="<#VIEW_MODE#>">
             <input type="hidden" name="mode" value="run">
@@ -15,7 +15,7 @@
             <input type="hidden" name="id" value="<#ID#>">
         </form>
         <!--#
-        <a href="?id=[#ID#]&tab=<#TAB#>&view_mode=<#VIEW_MODE#>&mode=run" class="btn btn-default btn-success">Run now</a>
+        <a href="?id=[#ID#]&tab=<#TAB#>&view_mode=<#VIEW_MODE#>&mode=run" class="btn btn-default btn-success"><#LANG_GPTCHAT_RUN_NOW#></a>
         #-->
     </div>
     <div class="col-md-6 text-right">
@@ -26,10 +26,10 @@
  <table class="table">
      <tr>
          <th><#LANG_ADDED#></th>
-         <th>Parameters</th>
-         <th>Instructions</th>
-         <th>Prompt</th>
-         <th>Answer</th>
+         <th><#LANG_GPTCHAT_PARAMETERS#></th>
+         <th><#LANG_GPTCHAT_INSTRUCTIONS#></th>
+         <th><#LANG_GPTCHAT_PROMPT#></th>
+         <th><#LANG_GPTCHAT_ANSWER#></th>
          <th>&nbsp;</th>
      </tr>
      [#begin HISTORY#]
@@ -47,7 +47,7 @@
  </table>
 [#else HISTORY#]
 <p>
-    <a href="?id=[#ID#]&tab=<#TAB#>&view_mode=<#VIEW_MODE#>&mode=run" class="btn btn-default btn-success">Run now</a>
+    <a href="?id=[#ID#]&tab=<#TAB#>&view_mode=<#VIEW_MODE#>&mode=run" class="btn btn-default btn-success"><#LANG_GPTCHAT_RUN_NOW#></a>
 </p>
 <div class="alert alert-info"><#LANG_NO_RECORDS_FOUND#></div>
 [#endif HISTORY#]
